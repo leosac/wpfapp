@@ -76,6 +76,7 @@ namespace Leosac.WpfApp.Domain
         private int _selectedIndex;
         private bool _showPlanFooter;
         private bool _isDarkMode;
+        private bool _hideTopPanel;
 
         public ObservableCollection<NavItem> MenuItems { get; }
 
@@ -107,6 +108,12 @@ namespace Leosac.WpfApp.Domain
                 SetProperty(ref _isDarkMode, value);
                 ModifyAndSaveTheme(value);
             }
+        }
+
+        public bool HideTopPanel
+        {
+            get => _hideTopPanel;
+            set => SetProperty(ref _hideTopPanel, value);
         }
 
         public RelayCommand LogConsoleCommand { get; }
@@ -141,9 +148,10 @@ namespace Leosac.WpfApp.Domain
         public void InitFromSettings()
         {
             var userSettings = UserAppSettings.GetSingletonInstance();
-            if (userSettings != null && userSettings.UseDarkTheme)
+            if (userSettings != null)
             {
                 IsDarkMode = userSettings.UseDarkTheme;
+                HideTopPanel = userSettings.HideTopPanel;
             }
             var settings = AppSettings.GetSingletonInstance();
             if (settings != null && settings.IsAutoUpdateEnabled)

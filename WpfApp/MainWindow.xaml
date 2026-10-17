@@ -26,6 +26,7 @@
             </ResourceDictionary.MergedDictionaries>
             <materialDesign:NullableToVisibilityConverter x:Key="NullableToVisibilityConverter" />
             <materialDesign:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <materialDesign:BooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" FalseValue="Visible" TrueValue="Hidden" />
         </ResourceDictionary>
     </Window.Resources>
     <materialDesign:DialogHost DialogTheme="Inherit"
@@ -84,7 +85,8 @@
                 <materialDesign:ColorZone Padding="16"
                           materialDesign:ElevationAssist.Elevation="Dp4"
                           DockPanel.Dock="Top"
-                          Mode="PrimaryMid">
+                          Mode="PrimaryMid"
+                          Visibility="{Binding HideTopPanel, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />

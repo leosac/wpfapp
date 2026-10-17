@@ -38,5 +38,12 @@ namespace Leosac.WpfApp
             get => _language;
             set => SetProperty(ref _language, value);
         }
+
+        private bool _hideTopPanel;
+        public bool HideTopPanel
+        {
+            get => _hideTopPanel;
+            set => SetProperty(ref _hideTopPanel, value);
+        }
     }
 }
