@@ -11,7 +11,7 @@ namespace Leosac.WpfApp.Domain
 {
     public class MainWindowViewModel : ObservableObject
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(MainWindowViewModel));
 
         public MainWindowViewModel(ISnackbarMessageQueue snackbarMessageQueue)
         {

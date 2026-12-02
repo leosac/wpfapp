@@ -63,7 +63,9 @@ namespace Leosac.WpfApp
             {
                 foreach (ILog log in LogManager.GetCurrentLoggers())
                 {
-                    foreach (IAppender appender in log.Logger.Repository.GetAppenders())
+                    var repository = log.Logger.Repository
+                        ?? throw new InvalidOperationException("The logger is not attached to a repository.");
+                    foreach (IAppender appender in repository.GetAppenders())
                     {
                         if (appender is NotifyAppender notifyAppender)
                         {

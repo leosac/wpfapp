@@ -7,6 +7,7 @@
     <UseWPF>true</UseWPF>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <PackageId>Leosac.$(AssemblyName)</PackageId>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <Version>1.31.0</Version>
     <Product>Leosac WpfApp Library</Product>
     <Description>C# Library components/helpers for Leosac branded Wpf applications .</Description>
@@ -24,6 +25,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
     <None Remove="images\flag_french.png" />
     <None Remove="images\flag_usa.png" />
     <None Remove="images\leosac.png" />

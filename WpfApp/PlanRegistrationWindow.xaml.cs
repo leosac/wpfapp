@@ -11,7 +11,7 @@ namespace Leosac.WpfApp
     /// </summary>
     public partial class PlanRegistrationWindow : Window
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(PlanRegistrationWindow));
 
         public PlanRegistrationWindow()
         {

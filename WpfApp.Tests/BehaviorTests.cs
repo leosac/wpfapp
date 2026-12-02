@@ -151,6 +151,23 @@ public sealed class BehaviorTests
     }
 
     [TestMethod]
+    public void NotifyAppender_FindsConfiguredAppender()
+    {
+        var repository = (log4net.Repository.Hierarchy.Hierarchy)LogManager.GetRepository(typeof(NotifyAppender).Assembly);
+        var appender = new NotifyAppender { Name = "test-notifications" };
+        repository.Root.AddAppender(appender);
+        try
+        {
+            LogManager.GetLogger(typeof(NotifyAppender));
+            Assert.AreSame(appender, NotifyAppender.Appender);
+        }
+        finally
+        {
+            repository.Root.RemoveAppender(appender);
+        }
+    }
+
+    [TestMethod]
     public void NotifyAppender_UpdatesMaxLinesOnlyWhenChanged()
     {
         var appender = new NotifyAppender();
