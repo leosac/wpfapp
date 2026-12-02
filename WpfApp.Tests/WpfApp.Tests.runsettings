@@ -4,7 +4,8 @@
 	<DataCollectors>
 	  <DataCollector friendlyName="XPlat Code Coverage">
 		<Configuration>
-		  <Format>cobertura</Format>
+		  <Format>cobertura,opencover</Format>
+		  <Include>[WpfApp]*</Include>
 		  <ExcludeByFile>**/*.g.cs,**/*.g.i.cs,**/Resources.Designer.cs</ExcludeByFile>
 		  <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
 		</Configuration>

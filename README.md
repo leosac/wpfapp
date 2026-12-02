@@ -10,7 +10,9 @@ Run the MSTest suite and collect Cobertura coverage on Windows with:
 dotnet test WpfApp.Tests\WpfApp.Tests.csproj --settings WpfApp.Tests\WpfApp.Tests.runsettings --collect:"XPlat Code Coverage"
 ```
 
-Generated code is excluded from the coverage report. The report is written under `WpfApp.Tests\TestResults`.
+Coverage is collected for `WpfApp` only, excluding generated code. Cobertura and OpenCover reports are written under `WpfApp.Tests\TestResults`.
+
+The CI build collects coverage in Release mode and uploads the Cobertura, OpenCover and TRX test reports as the `test-and-coverage-<os>-<sdk>` artifact. 
 
 ## License
 
