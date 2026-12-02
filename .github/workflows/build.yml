@@ -39,7 +39,12 @@ jobs:
         path: WpfApp/bin/Release/*.nupkg
         if-no-files-found: error
     - name: Test and collect coverage
+      id: test
       run: dotnet test WpfApp.Tests\WpfApp.Tests.csproj --configuration Release --no-build --no-restore --verbosity normal --settings WpfApp.Tests\WpfApp.Tests.runsettings --collect:"XPlat Code Coverage" --logger "trx;LogFileName=tests.trx" --results-directory TestResults
+    - name: Summarize test results
+      if: always() && steps.test.outcome != 'skipped'
+      shell: pwsh
+      run: .github\scripts\write-test-summary.ps1 -ResultsPath TestResults\tests.trx -SummaryPath $env:GITHUB_STEP_SUMMARY
     - name: Upload test and coverage reports
       if: always()
       uses: actions/upload-artifact@v4

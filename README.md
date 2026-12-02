@@ -12,7 +12,7 @@ dotnet test WpfApp.Tests\WpfApp.Tests.csproj --settings WpfApp.Tests\WpfApp.Test
 
 Coverage is collected for `WpfApp` only, excluding generated code. Cobertura and OpenCover reports are written under `WpfApp.Tests\TestResults`.
 
-The CI build collects coverage in Release mode and uploads the Cobertura, OpenCover and TRX test reports as the `test-and-coverage-<os>-<sdk>` artifact. 
+The CI build collects coverage in Release mode and uploads the Cobertura, OpenCover and TRX test reports as the `test-and-coverage-<os>-<sdk>` artifact.
 
 ## License
 
