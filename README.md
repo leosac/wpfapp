@@ -2,17 +2,15 @@
 
 WPF UI library for Leosac branded desktop application.
 
-## Tests and coverage
+## Shared test settings
 
-Run the MSTest suite and collect Cobertura coverage on Windows with:
+`WpfApp.Tests` uses [Leosac.Tests](https://github.com/leosac/mstest) for shared VSTest/Coverlet settings locally and in CI. To collect coverage locally, run `dotnet test WpfApp.sln --collect "XPlat Code Coverage"`. The shared settings generate Cobertura and OpenCover reports and exclude generated code; they do not restrict coverage to the WpfApp assembly.
 
-```powershell
-dotnet test WpfApp.Tests\WpfApp.Tests.csproj --settings WpfApp.Tests\WpfApp.Tests.runsettings --collect:"XPlat Code Coverage"
-```
+## Release promotion
 
-Coverage is collected for `WpfApp` only, excluding generated code. Cobertura and OpenCover reports are written under `WpfApp.Tests\TestResults`.
+Tag builds archive NuGet packages and publish to GitHub Packages. To promote one to nuget.org, use **Actions > Promote release > Run workflow** on the default branch, providing the tag and successful Build run ID. The build must include the shared workflow's provenance artifacts; older or expired builds cannot be promoted.
 
-The CI build collects coverage in Release mode and uploads the Cobertura, OpenCover and TRX test reports as the `test-and-coverage-<os>-<sdk>` artifact.
+Configure the repository's `publish` environment with required reviewers and the repository variable `NUGET_USER` (nuget.org username, not email). On nuget.org, create a Trusted Publishing policy for owner `leosac`, repository `wpfapp`, workflow `promote.yml` and environment `publish`, scoped to the intended packages. OIDC obtains a temporary publishing key; no stored `NUGET_API_KEY` secret is needed. Promotion reports direct/transitive dependency vulnerabilities and audit errors without blocking publication, validates the original packages (blocking on invalid packages), then publishes them without rebuilding and creates a GitHub Release with generated notes, packages and security reports. The shared workflow must be pushed before the caller can run. See the [shared workflows documentation](https://github.com/leosac/github-actions#manual-nuget-promotion) for setup, limitations and recovery after partial publication.
 
 ## License
 
