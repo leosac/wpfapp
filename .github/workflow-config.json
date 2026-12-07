@@ -1,0 +1,5 @@
+{
+  "solution": "WpfApp.sln",
+  "dotnetVersion": "10.0.x",
+  "packagePath": "WpfApp/bin/Release/*.nupkg"
+}
